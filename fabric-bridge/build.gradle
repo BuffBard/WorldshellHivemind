@@ -1,0 +1,41 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
+}
+
+group = 'worldshell'
+version = '0.1.0'
+
+repositories {
+    mavenCentral()
+    maven {
+        url = 'https://maven.maxhenkel.de/repository/public'
+        content { includeGroup 'de.maxhenkel.voicechat' }
+    }
+}
+
+dependencies {
+    compileOnly 'de.maxhenkel.voicechat:voicechat-api:2.6.27'
+    implementation 'com.alphacephei:vosk:0.3.45'
+    include 'com.alphacephei:vosk:0.3.45'
+    include 'net.java.dev.jna:jna:5.18.1'
+    minecraft 'com.mojang:minecraft:26.4'
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.169.3+26.4'
+}
+
+sourceSets.main.java.srcDir '../bridge/src/main/java/worldshell/bridge/protocol'
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+}
+
+processResources {
+    inputs.property 'version', version
+    filesMatching('fabric.mod.json') {
+        expand version: version
+    }
+}

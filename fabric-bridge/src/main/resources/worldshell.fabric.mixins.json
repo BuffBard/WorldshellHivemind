@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "worldshell.fabric.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": ["CommandSourceStackAccessor", "MobMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

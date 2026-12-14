@@ -1,0 +1,9 @@
+name: WorldshellBridge
+version: 0.1.0
+main: worldshell.bridge.WorldshellBridge
+api-version: '1.21.11'
+commands:
+  worldshell:
+    description: Inspect the bridge or set an emergency destination from the server console.
+    usage: worldshell status | worldshell emergency set <world> <x> <y> <z> | worldshell emergency clear
+

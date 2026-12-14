@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "worldshell_fabric",
+  "version": "${version}",
+  "name": "Worldshell Fabric Bridge",
+  "description": "Publishes Minecraft observations and applies orders from the local Worldshell agent.",
+  "environment": "server",
+  "entrypoints": {
+    "server": ["worldshell.fabric.WorldshellFabric"],
+    "voicechat": ["worldshell.fabric.WorldshellVoicechat"]
+  },
+  "mixins": ["worldshell.fabric.mixins.json"],
+  "suggests": {"voicechat_api": ">=2.6.27"},
+  "depends": {
+    "minecraft": "26.4",
+    "java": ">=25",
+    "fabricloader": ">=0.20.1",
+    "fabric-api": ">=0.169.3"
+  }
+}

@@ -1,0 +1,25 @@
+# Decision priority is spoken coordinates, emergency, visible target, audible target, then patrol.
+# Use the authorized speaker's Java username. Tracking uses this same player when enabled.
+target_player = "hitsujikai_"
+
+# Example command for tagging a nearby entity of the chosen type
+# /tag @e[type=minecraft:husk,distance=..10,sort=nearest,limit=1] add worldshell
+
+# Patrol nearby chunks around the last confirmed sighting.
+# One snapshot is about one second at normal server tick speed.
+patrol_radius_chunks = 1
+last_seen_lifetime = 120
+patrol_hold = 15
+
+# Chunk score is: last-seen bonus + heading bias + observed visits - distance cost.
+last_seen_bonus = 8
+heading_weight = 4
+visit_weight = 3
+distance_weight = 2
+
+[features]
+voice_commands = true
+emergency = false
+visual_targeting = false
+proximity_hearing = false
+patrol = false

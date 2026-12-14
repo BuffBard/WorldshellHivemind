@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.verify/
+bridge/target/
+fabric-bridge/.gradle/
+fabric-bridge/build/
+/donotshare
+/worldshell/langsmith_local.py
